@@ -5,10 +5,10 @@
 **Created**: 2026-11-23, on the operator's instruction of that day: option 2
 of three, "as a follow up for spec 006"
 
-**Status**: In progress, 2026-11-29. Implemented in `csis-sandbox-terraform`
-(merged, `50a0062`) and the run guides of eight units; proved on a head node
-of its own and the node removed; outcome below. Left: the last checks and the
-units' merge.
+**Status**: **Complete**, 2026-11-29. Implemented in `csis-sandbox-terraform`
+(`50a0062`) and the run guides of eight units; proved on a head node of its own
+and the node removed; converged; `csis-sandbox-configs` tagged 0.0.2; merged
+here and in its ten units. Outcome below.
 
 **Input**: a finding of spec 005's convergence (2026-11-23). The original
 first boot cloned the `ioos/Cloud-Sandbox` monorepo, which held the site's job

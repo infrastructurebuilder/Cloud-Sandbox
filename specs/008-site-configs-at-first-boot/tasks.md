@@ -150,8 +150,10 @@ only when the deployment set `configs_repo` and its deploy key
   - Done 2026-11-29: each place FR-008 lists (`csis-sandbox-terraform`'s `DEPLOYMENT.md` and README, `csis-sandbox-configs`' README, `csis-sandbox-provisioning`'s `DEPLOYMENT.md`, the run guides, `MAP.md`, `specs/README.md`) names `configs_secret_arn` or the deploy key and points to step 11 (SC-005).
 - [X] T037 Commit the units' last changes on their branches; record the submodules here; run `just constitution-check`
   - Done 2026-11-29: every unit's work committed on its `feature/site-configs-at-first-boot`, clean: `csis-cloud-sandbox` `6a1e313`, `cloudflow` `884b514`, `csis-model-liveocean` `7548e10`, `-nosofs` `9d7aa07`, `-secofs` `7c5170a`, `-ucla-roms` `129e902`, `-ufscoastal` `11a6cdf`, `csis-sandbox-provisioning` `d6d8e32`; `csis-sandbox-terraform` (`50a0062`) and `csis-sandbox-configs` (`8f132df`) merged already; all recorded here as the submodules; `just constitution-check`: the shared part (2.1.0), `CLAUDE.md` and `LICENSE` agree in every unit.
-- [ ] T038 Run the root `just test`
-- [ ] T039 Run the root `just full-test`
+- [X] T038 Run the root `just test`
+  - Done 2026-11-29: the root `just test`, as the first part of T039's run, passed.
+- [X] T039 Run the root `just full-test`
+  - Done 2026-11-29: the root `just full-test` passed, 16 targets, the lineage check and the sync rehearsal (9 of 9) among them.
 - [X] T040 In `specs/008-site-configs-at-first-boot/spec.md`, an **Outcome** section: the date, the clone and the links seen on the node, the key search's result, the guides changed; no identifiers
   - Done 2026-11-29: `spec.md`'s **Outcome** (the settings, the proof's evidence for SC-001 to SC-005, what stays, the one non-finding) and its **Status** line; no account number, address or key text in it.
 - [X] T041 Re-read [quickstart.md](quickstart.md) against what was run; correct it if a step differed
@@ -160,12 +162,14 @@ only when the deployment set `configs_repo` and its deploy key
   - Done 2026-11-29: the first run found FR-001 to FR-008 and SC-001 to SC-005 met in the code and on the node, the kept-volume case and spec 007's order held by tests, and one gap: the data model naming the key's directory `/run/tmp.*`, appended as Phase 6, T048, and done. The second run, after T048, appended nothing: **converged**.
 - [X] T043 Walk `specs/008-site-configs-at-first-boot/quickstart.md`, each step with its evidence from the tasks above (done condition 3)
   - Done 2026-11-29: step 1, the unit's and the root's `just test` and `just full-test` (T011, T038, T039); step 2, the search for the old paths (every guide carries the note, T032) and for `configs_secret_arn` and "deploy key" in FR-008's places (T036); step 3: the tag (T017), the key and its secret (T018, T019), the head node (T020), the clone and the paths on it (T021), the search for the key (T022, by the method step 5 now gives), the removal (T023).
-- [ ] T044 On the operator's word only: finish every unit's branch (`csis-sandbox-terraform` if not done at T016, `csis-sandbox-configs`, `csis-sandbox-provisioning`, and the units of T024 to T030) into its `develop` and push, record their commits, then squash Cloud-Sandbox's branch into `develop` and push, with `just submodules-pushed` first (done condition 4)
+- [X] T044 On the operator's word only: finish every unit's branch (`csis-sandbox-terraform` if not done at T016, `csis-sandbox-configs`, `csis-sandbox-provisioning`, and the units of T024 to T030) into its `develop` and push, record their commits, then squash Cloud-Sandbox's branch into `develop` and push, with `just submodules-pushed` first (done condition 4)
+  - Done 2026-11-29, on the operator's word ("merge when the full test passes"): each unit's `feature/site-configs-at-first-boot` squashed into its `develop` and pushed, the branch kept: `csis-cloud-sandbox` `94c5654`, `cloudflow` `9333b82`, `csis-model-liveocean` `d9d33ee`, `-nosofs` `0e40012`, `-secofs` `33ae1b7`, `-ucla-roms` `7c40b8d`, `-ufscoastal` `15e13fb`, `csis-sandbox-provisioning` `0212c4c` (`csis-sandbox-terraform` `50a0062` and `csis-sandbox-configs` `8f132df` at T016 and T017); recorded here; `just submodules-pushed`; Cloud-Sandbox's branch squashed into `develop` and pushed, the branch kept.
 - [X] T045 Record the release: `csis-sandbox-configs` `0.0.2` (T017), cut on the operator's word; no other release applies unless the operator asks (done condition 5)
   - Done 2026-11-29: the release is `csis-sandbox-configs` `0.0.2` (`8f132df`), tagged and pushed on the operator's word at T017; no other release applies: `csis-sandbox-terraform` has made none since 0.0.1, and the other units' changes are notes in their guides.
 - [X] T046 Record that the secret and the deploy key are kept, with what they are for, in the outcome and in `exportit/REMINDERS.md` if anything about them is left to do
   - Done 2026-11-29: the secret `csis-sandbox-configs-deploy-key` and the read-only deploy key are kept, with what they are for, in the Outcome; nothing about them is left to do, so no reminder. Replacing the key is `csis-sandbox-terraform`'s `DEPLOYMENT.md`, step 11.
-- [ ] T047 Mark the spec **complete**, with the date, only when T001 to T046 are checked (done conditions 1 and 6)
+- [X] T047 Mark the spec **complete**, with the date, only when T001 to T046 are checked (done conditions 1 and 6)
+  - Done 2026-11-29: T001 to T046 and T048 checked, each with its record; `spec.md` and `specs/README.md` say **complete**.
 
 ---
 
