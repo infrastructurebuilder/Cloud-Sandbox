@@ -8,7 +8,8 @@ and replace its command workaround with `from_mirrors` … Make a spec to do
 that."
 
 **Status**: **Complete**, 2026-11-26, as `csis-sandbox-provisioning` 0.0.5; outcome
-below. Its proof on a real node is spec 004's head node (FR-007). **Needs spec 002 merged first** (done, 2026-11-25): the workaround it removes
+below. Its proof on a real node, spec 004's head node (FR-007), was made on
+2026-11-27 and is recorded in the outcome. **Needs spec 002 merged first** (done, 2026-11-25): the workaround it removes
 is spec 002's, merged in `csis-sandbox-provisioning` (`2a4980c`), and spec
 002's Cloud-Sandbox branch is not merged yet.
 
@@ -178,7 +179,7 @@ Done on 2026-11-26, with no AWS.
 | The three steps (SC-001) | the collection's `from_mirrors` again; no `command` step runs `buildcache keys` |
 | The container's new case, with 0.0.3 (SC-003) | a signed push with a throwaway key published its keys; `site.yml` with that cache as the site mirror trusted the key with no prompt, and a second apply changed nothing |
 | The same case, with 0.0.2 pinned for one run | stopped at Spack's "Trust key: … [y/N]" in the `from_mirrors` step: the bug the case is there to catch |
-| A real node (SC-004) | spec 004's head node, its T017, to be linked here when its record exists |
+| A real node (SC-004) | spec 004's head node, 2026-11-27, at `csis-sandbox-provisioning` 0.0.6 ([its T017](../004-spack-stack-ufs-coastal/tasks.md)): its first boot 24 minutes, `failed=0`; the environment's 19 packages fetched from the RHEL 10 cache, none built; the three `from_mirrors` steps `ok`, with no `[y/N]` in the log. (The node it replaced had failed one minute in, at a package update, for a reason of the account's and not this spec's: `csis-sandbox-provisioning`'s spec 001.) |
 
 Found on the way:
 
