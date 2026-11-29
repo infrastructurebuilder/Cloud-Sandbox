@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-14, as stage 15; carried into this spec 2026-11-19
 
-**Status**: Draft. Clarified 2026-11-21; ready for `/speckit-plan`. It runs in the `noaa`
+**Status**: **Complete**, 2026-11-24. Run on AWS 2026-11-23; outcome below. It ran in the `noaa`
 account in us-east-2, inside the existing IOOS VPC, creating only new
 resources (the operator's answer, 2026-11-21); the role there cannot create
 a network, so the module is given one.
@@ -91,13 +91,20 @@ What was found while planning, and still holds:
   image and snapshot? → A: all removed, each step asked first; then a check
   shows nothing with the proof's prefix remains and the plan shows the IOOS
   VPC unchanged.
+- Q: Now that spec 006 is built before this one, how does the proof's head
+  node get its playbooks? → A: by spec 006's real first boot (asked while
+  planning, 2026-11-21): the unit's template, with the playbooks' and
+  cloudflow's repositories and tags set; the second apply, check mode and the
+  comparisons are then run by hand; `node-image.yml` waits for the operator's
+  word. This replaces the earlier answer to FR-010 (boot with the old
+  template, its last step removed, and the playbooks run by hand).
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - A head node built by the playbooks on AWS (Priority: P1)
 
-The operator creates a head node with `csis-sandbox-terraform`, and builds it
-with `csis-sandbox-provisioning`'s `site.yml`, as the first boot would, and
+The operator creates a head node with `csis-sandbox-terraform`, whose first
+boot (spec 006) builds it with `csis-sandbox-provisioning`'s `site.yml`, and
 sees it built, built again with nothing changed, and previewed in check mode
 with nothing to change.
 
@@ -179,11 +186,12 @@ with the operator's word at each, and the account shows nothing else of it.
   `csis-sandbox-terraform` and its pinned OpenTofu, in a workspace and a
   settings file of its own, with state kept locally, never in a shared
   bucket; and MUST stop unless the plan shows only additions.
-- **FR-004**: Stage B MUST end with exactly what the first-boot template does:
-  the checkout, `ansible-galaxy collection install -r requirements.yml` (from
-  Ansible Galaxy), then the plays; then a second apply, check mode, the Spack
-  configuration comparison, and the module-file check (every module file
-  under the environment's root has the time it had after the first apply).
+- **FR-004**: Stage B MUST start from what the first boot did (the checkout,
+  `ansible-galaxy collection install -r requirements.yml` from Ansible Galaxy,
+  then `site.yml`, read from the boot's log), then run by hand a second apply,
+  check mode, the Spack configuration comparison, and the module-file check
+  (every module file under the environment's root has the time it had after
+  the first apply).
 - **FR-005**: Nothing MUST be created, changed or removed on AWS without the
   operator's word at that step (`tofu apply`, `tofu destroy`,
   `node-image.yml`, image and snapshot removal). Existing resources in
@@ -215,13 +223,15 @@ with the operator's word at each, and the account shows nothing else of it.
   processors or more, for example `c6i.8xlarge`, set in the working copy's
   settings file, so that `spack_jobs` is 31 and the build takes as few hours
   as it can. It can be made smaller afterwards, as `DEPLOYMENT.md` describes.
-- **FR-010**: The playbooks MUST reach the node by hand, as the first boot
-  would: the node boots with the old template, its last step removed; the
-  unit is copied to it as a git repository over the SSM session (FR-017); and
-  the three commands of `init_template.ansible.tpl` (the checkout, the
-  collections from `requirements.yml`, the plays) are run there. No
-  credential for `csis-sandbox-provisioning` is put on the node. The real
-  first boot is proved by spec 006.
+- **FR-010**: The playbooks MUST reach the node by spec 006's first boot: the
+  unit's `init_template.ansible.tpl`, rendered with `provisioning_repo`,
+  `provisioning_version`, `cloudflow_repo` and `cloudflow_version`, clones
+  both public repositories with no credential and applies `site.yml`. The
+  proof's working copy changes the rendered boot in two ways only: the SSM
+  agent installed first (FR-017), and the node image left out, so that
+  `node-image.yml` runs by hand on the operator's word (FR-005). The second
+  apply, check mode and the comparisons (FR-004) run by hand on the node. This
+  node is the first real use of spec 006's first boot, and proves it.
 - **FR-011**: The Spack build MUST compile everything, `spack_cache_only: -1`,
   as the script does: it is the only way to prove the build, and the site's
   own cache holds only RHEL 8 packages.
@@ -295,6 +305,8 @@ with the operator's word at each, and the account shows nothing else of it.
 
 - Done: the units and their repositories (moving day); the collection on
   Galaxy; JupyterHub kept as an option (stage 13).
+- Spec 006 (the first boot runs the playbooks), merged first: its first boot
+  is the one this node runs (FR-010).
 - Specs 002 (the RHEL 10 build cache) and 004 (spack-stack) need this one's
   head node, or one like it.
 
@@ -305,6 +317,83 @@ with the operator's word at each, and the account shows nothing else of it.
 - Running a model, or starting a compute node from the image (FR-014).
 - Fixing what the proof finds: a finding becomes a spec of its own, in the
   unit it concerns.
+
+## Outcome
+
+Run on 2026-11-23 by the agent, box by box, from `LIVE-PROOF.md` version 2,
+each AWS step on the operator's word; the procedure then corrected as
+version 3 (`csis-sandbox-provisioning`). The tasks' records (T017 to T035)
+hold each box's result; the logs stay on the operator's machine (FR-006).
+
+**The node.** `c6i.8xlarge` (32 processors, so `spack_jobs` 31) on RHEL 10.2,
+in the IOOS VPC's private subnet in `us-east-2b`, with
+`csis-sandbox-provisioning` 0.0.3 and cloudflow 1.6.0b1. Its first boot,
+spec 006's, ran in **34 minutes**: Spack compiled the environment's 24
+packages (ESMF 8.9.1, in 7 minutes, PETSc, HDF5, netCDF-C and -Fortran,
+parallel-netCDF, ParallelIO, compression libraries, Python's build tools),
+the system giving Python, GCC and Intel's compilers and MPI. The procedure
+had said hours. (Corrected 2026-11-25: this said five packages, counted from
+the wrong lines of the log; spec 002's push of the same environment counted
+24.)
+
+| Check | Result |
+| --- | --- |
+| The plan (A4) | 22 to add, 0 to change, 0 to destroy |
+| The first boot (B2) | `failed=0`, at the third boot (findings 1 and 2) |
+| The second apply (B3) | `failed=0`, 2 changed (findings 3 and 4) |
+| Check mode (B4) | 0 to change |
+| Spack's configuration (B5) | 5 differences (finding 5) |
+| Module files (B6) | none rewritten |
+| JupyterHub (B7) | answers `200`, with test settings (finding 6) |
+| The image (C1, C2) | made, `available`, one snapshot (SC-002) |
+| Stage D | skipped, `compare_with_script = false` (SC-005) |
+| Removal (E1 to E5) | 22 destroyed; the image and snapshot deleted; nothing with the prefix found by each resource's own call; the VPC, subnets and route tables as they were (SC-004; finding 9) |
+
+**The findings.** Each one that needs fixing is in `exportit/REMINDERS.md`,
+to become a spec of its own in the unit it concerns (Out of Scope); the
+procedure's are fixed in its version 3.
+
+1. **A path RHEL 10 lacks** (`csis-sandbox-provisioning`). "Silence the
+   subscription-manager dnf plugin" edited
+   `/etc/dnf/pluginconf.d/subscription-manager.conf`, carried from the
+   script's L34; RHEL 10 has `/etc/dnf/plugins/`. The script's `sed` failed
+   unnoticed; the container test turns the task off. The first boot stopped
+   there. **Fixed** in 0.0.3, on the operator's choice: the right path, edited
+   only if it exists.
+2. **A kept EFS volume gets no `/save`** (`csis-sandbox-terraform`). The node
+   replaced to boot 0.0.3, on the same volume, stopped at cloudflow's clone:
+   the first boot makes the `/save` link only on a new volume. The proof went
+   on with a new volume (the operator's choice); the bug is a reminder.
+3. **The update** changed on the second apply: eleven packages released
+   since the first. Upstream; check mode then found nothing to change.
+4. **The subscription-manager plugin** changed again on the second apply: the
+   first apply's update, after the task, upgraded subscription-manager, and
+   the file said `enabled=1` again. Check mode then found it unchanged. A
+   reminder.
+5. **Spack's configuration** differs from the container's in the site's
+   mirror (the proof turns it on) and in four externals RHEL 10.2 has and the
+   container lacks (`bison`, `flex`, `gettext`, `openssl`). Expected; no fix.
+6. **JupyterHub's box** gave none of the six settings only a site can give,
+   and the role refused, as it should. Run with the container test's values;
+   the box now names them.
+7. **The drivers' kernel** (`csis-sandbox-provisioning`): the update installed
+   RHEL 10.3's kernel without a reboot, and the EFA and Lustre drivers were
+   installed for the running 10.2 kernel. Whether they load on the image's
+   kernel is not proved. A reminder.
+8. **OpenTofu and the SSO profile**: the AWS provider cannot read the `noaa`
+   profile's single sign-on session, which the CLI can; every OpenTofu box
+   now exports the session's temporary credentials first.
+9. **Removal's checks**: the tagging index still listed four deleted
+   resources minutes after; a route table's associations come back in no
+   fixed order; other users change the subnets' free-address counts. Box E4
+   now asks each resource by its own call, and box E5 sorts and sets the
+   counts aside.
+
+**The "Not proved" table.** In `exportit/MAP.md`: RHEL and AWS, the first
+boot, the drivers' and the tuning profile's installation, the build, the
+module files and the image are proved; that the drivers load on the image's
+kernel is not (finding 7); the comparison with a node built the old way is
+deferred by the flag (FR-018). The site mirror's list is applied.
 
 ## Carried From
 
