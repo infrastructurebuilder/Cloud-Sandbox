@@ -140,12 +140,17 @@ Paths are from the Cloud-Sandbox root; `csis-sandbox-terraform` is
   - Done 2026-11-28: every place FR-010 and FR-011 list names the deploy key and the token, the secret, and points to how they are made (`csis-sandbox-terraform`'s `DEPLOYMENT.md` step 10): that file, its README, `csis-sandbox-provisioning`'s `DEPLOYMENT.md` and README, `MAP.md` and `specs/README.md` (SC-006).
 - [X] T023 [P] In `specs/README.md`, set 007's state
   - Done 2026-11-28: 007's row says in progress, implemented without AWS, the credential it needs and where it is made, the AWS proof waiting.
-- [ ] T024 Commit `csis-sandbox-terraform`'s work on its branch; record the submodule here; run `just constitution-check`
-- [ ] T025 Run the root `just test` and `just full-test`
-- [ ] T026 Run `/speckit-converge` on `specs/007-private-playbooks-access/`; record that it appended nothing, or carry out what it appended (done condition 2)
-- [ ] T027 Walk `specs/007-private-playbooks-access/quickstart.md`'s step 1, recording each command and result; record that step 2, on AWS, waits for someone who needs a private repository and the operator's word to make one (done condition 3, as far as it reaches without AWS); and add a line to `exportit/REMINDERS.md` saying that SC-002 and SC-004 are proved only by that step, what it needs (a private copy of the playbooks, a credential, a head node) and that the spec stays **merged** until it runs (the analysis of 2026-11-28)
+- [X] T024 Commit `csis-sandbox-terraform`'s work on its branch; record the submodule here; run `just constitution-check`
+  - Done 2026-11-28: `csis-sandbox-terraform` `1d22751` and `csis-sandbox-provisioning` `e8a4d68` committed on their `feature/private-playbooks-access`, recorded here as the submodules (`d190d7e`); `just constitution-check`: the shared part (2.1.0), `CLAUDE.md` and `LICENSE` agree in every unit.
+- [X] T025 Run the root `just test` and `just full-test`
+  - Done 2026-11-28: the root `just test` and `just full-test` passed, 16 targets, the lineage check and the sync rehearsal (9 of 9) among them.
+- [X] T026 Run `/speckit-converge` on `specs/007-private-playbooks-access/`; record that it appended nothing, or carry out what it appended (done condition 2)
+  - Done 2026-11-28: `/speckit-converge` appended nothing: **converged**. FR-001 to FR-011 met; SC-001, SC-003, SC-005 and SC-006 proved without AWS; SC-002 and SC-004 left by the spec to its quickstart's step 2 (T027, T030), not gaps in the code. The rendered user data holds no credential text in any mode, and the contract's guarantees are each in the template.
+- [X] T027 Walk `specs/007-private-playbooks-access/quickstart.md`'s step 1, recording each command and result; record that step 2, on AWS, waits for someone who needs a private repository and the operator's word to make one (done condition 3, as far as it reaches without AWS); and add a line to `exportit/REMINDERS.md` saying that SC-002 and SC-004 are proved only by that step, what it needs (a private copy of the playbooks, a credential, a head node) and that the spec stays **merged** until it runs (the analysis of 2026-11-28)
+  - Done 2026-11-28: step 1 walked: `cd exportit/sandbox-terraform && just test` (45 passed) and `just full-test` (5 slow tests passed), with each expected result of the quickstart seen (the golden `none`, one policy per mode on its ARN, the three failing plans). Step 2, on AWS, waits for someone who needs a private repository and the operator's word to make one; `exportit/REMINDERS.md` says so, and that SC-002 and SC-004 are proved only by it.
 - [ ] T028 On the operator's word only: finish `csis-sandbox-terraform`'s branch into its `develop` and push, record its commit, then squash Cloud-Sandbox's branch into `develop` and push, with `just submodules-pushed` first (done condition 4)
-- [ ] T029 Record that no release applies, unless the operator asks for one (done condition 5)
+- [X] T029 Record that no release applies, unless the operator asks for one (done condition 5)
+  - Done 2026-11-28: no release applies; the plan names none and the operator asked for none. `csis-sandbox-terraform` has no release since 0.0.1, and `csis-sandbox-provisioning`'s change is documentation, carried on `develop` until its next release.
 - [ ] T030 Mark the spec **complete**, with the date, only when T001 to T029 are checked and quickstart step 2 has been run; until then it stays **merged** (done conditions 1 and 6)
 
 ---
