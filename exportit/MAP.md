@@ -881,6 +881,24 @@ cloudflow's repository is always cloned anonymously. Proved without AWS
 (`tests/access.tftest.hcl`, `tests/test_template.py`); the proof on AWS
 waits for a site that keeps a private copy.
 
+**The site's own descriptions** (spec 008): with `configs_repo` (GitHub's
+SSH form), `configs_version` (a tag) and `configs_secret_arn`, the first boot,
+right after cloudflow and before spec 007's block, clones that private
+repository (`csis-sandbox-configs`) into `/save/ec2-user/sandbox-configs` as
+`ec2-user` with a **read-only deploy key**, which the operator makes and keeps
+only in a Secrets Manager secret of its own; the head node's role may read
+that one secret (`aws_iam_role_policy.configs_secret`, beside spec 007's).
+The key is read into `/run` with tracing off and removed when the clone
+returns. `job.configs` and `cluster.configs` are linked in two places:
+`/save/ec2-user/cloudflow/src/`, where the guides' `../job.configs/…` land when
+run from the cloudflow link, and `/save/ec2-user/Cloud-Sandbox/`, for the old
+absolute paths; cloudflow's `git status` ignores them. On a kept EFS volume an
+existing clone at the tag is kept, and anything else stops the boot. Unset,
+the user data is unchanged. Without the key the descriptions are not on the
+node ([DEPLOYMENT.md](sandbox-terraform/DEPLOYMENT.md), step 11). Proved
+without AWS (`tests/configs.tftest.hcl`, `tests/test_template.py`,
+`tests/test_links.py`).
+
 ### What it provides: the interface
 
 The values a cluster description for cloudflow needs, and where each
