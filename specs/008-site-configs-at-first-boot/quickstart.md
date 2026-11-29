@@ -36,6 +36,13 @@ place FR-008 lists names the key (SC-005).
    `/save/$RUNUSER/Cloud-Sandbox/cloudflow`, `ls ../job.configs/` and a Python
    `open('../cluster.configs/<a file>')` reach the site's files; cloudflow's
    `git status` is clean (SC-001, SC-004).
-5. A search of the node for the key's text finds nothing (SC-003).
+5. A search of the node for the key's text finds nothing (SC-003), without
+   the key leaving the local machine: every file on the node holding a private
+   key is named by its fingerprint (`ssh-keygen -y -f <file> | ssh-keygen -lf -`),
+   and none may be the deploy key's; and the SHA-256 of each base64 line of the
+   private half, taken on the local machine, is compared with the hash of every
+   token of 20 characters or more of every file and of the journal, leaving out
+   the first line (OpenSSH's fixed header, the same in every unencrypted ed25519
+   key) and the short last one. Done so on 2026-11-29 (`tasks.md`, T022).
 6. The node removed as spec 001's stage E; the secret and the deploy key stay
    unless the operator says otherwise.

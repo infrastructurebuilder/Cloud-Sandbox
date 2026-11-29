@@ -5,8 +5,10 @@
 **Created**: 2026-11-23, on the operator's instruction of that day: option 2
 of three, "as a follow up for spec 006"
 
-**Status**: Draft. **Needs specs 006 and 007 first**: 006's first boot, which
-this extends, and 007's access to a private repository, which this uses.
+**Status**: In progress, 2026-11-29. Implemented in `csis-sandbox-terraform`
+(merged, `50a0062`) and the run guides of eight units; proved on a head node
+of its own and the node removed; outcome below. Left: the last checks and the
+units' merge.
 
 **Input**: a finding of spec 005's convergence (2026-11-23). The original
 first boot cloned the `ioos/Cloud-Sandbox` monorepo, which held the site's job
@@ -218,3 +220,43 @@ carries the note of FR-006.
 - Making `csis-sandbox-configs` public, or copying descriptions by hand (the
   options not chosen).
 - Changing what the descriptions say, beyond paths in the guides.
+
+## Outcome
+
+Implemented 2026-11-29 by the agent, each merge, tag and AWS step on the
+operator's word, after spec 007's merge and the analysis of 2026-11-28 (008's
+block before 007's in the first boot, with a directory and a trap of its own;
+the kept-volume case). The tasks' records (T016 to T023) hold each step's
+evidence.
+
+**The settings**: `configs_repo` (GitHub's SSH form), `configs_version` (a
+tag) and `configs_secret_arn`, in `csis-sandbox-terraform` (`50a0062`). Unset,
+the user data is spec 007's with no mode, which is spec 006's, byte for byte
+(SC-002, held by the golden file). Set, the head node's role may read that one
+secret, beside spec 007's policy; with both set, two policies, each on its own
+secret (FR-005).
+
+**The proof**, on a head node of its own (`c6i.8xlarge`, the noaa account,
+us-east-2, the IOOS VPC; `csis-sandbox-provisioning` 0.0.10, cloudflow
+1.6.0b1), removed at the end with nothing left and the network as it was:
+
+| Criterion | Evidence |
+| --- | --- |
+| SC-001 | the first boot `failed=0` in 23 minutes; `/save/ec2-user/sandbox-configs` a clone of `csis-sandbox-configs` at `0.0.2`, `ec2-user`'s; from `/save/ec2-user/Cloud-Sandbox/cloudflow`, `ls ../job.configs/` and Python's `open('../cluster.configs/…')` and `open('../job.configs/…')` reach the site's files, and the absolute `Cloud-Sandbox/job.configs/…` too (T021) |
+| SC-002 | the golden file, and no policy or clone when unset (T003, T004) |
+| SC-003 | no file on the node holding the deploy key (every private key found, 14, identified by fingerprint), and none of its private half's lines in any of 180,435 files or the journal (compared by hash, so the key never left the local machine); no private-key text in the logs (T022) |
+| SC-004 | the note in all ten guides of eight units, and the paths resolving on the node (T024 to T032, T021) |
+| SC-005 | each place FR-008 lists names the key and points to `csis-sandbox-terraform`'s `DEPLOYMENT.md`, step 11 (T036) |
+
+**What stays**: the Secrets Manager secret `csis-sandbox-configs-deploy-key`
+(the account's default key) and the read-only deploy key on
+`csis-sandbox-configs` (fingerprint
+`SHA256:kh28OHa72y9KiJBuUq5bKRkV+Te5BJWe5jOPhOoCQiw`), for the deployments
+that follow; `csis-sandbox-configs` 0.0.2, the tag a head node clones.
+
+**Findings**: none that needs work. The key search's first run matched
+`/etc/ssh/ssh_host_ed25519_key` on its first line, which is OpenSSH's fixed
+header for every unencrypted ed25519 key; the method leaves that line out
+(`quickstart.md`, step 5). The account's patch scan, which once failed spec
+004's first boot, did not meet this one.
+

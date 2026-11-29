@@ -148,16 +148,21 @@ only when the deployment set `configs_repo` and its deploy key
   - Done 2026-11-29: 008's row says in progress, implemented without AWS, the key it needs and where it is made, and what waits for the operator.
 - [X] T036 Search the places FR-008 lists for `configs_secret_arn` and "deploy key": each one says the key is needed, and how it is made and kept (SC-005)
   - Done 2026-11-29: each place FR-008 lists (`csis-sandbox-terraform`'s `DEPLOYMENT.md` and README, `csis-sandbox-configs`' README, `csis-sandbox-provisioning`'s `DEPLOYMENT.md`, the run guides, `MAP.md`, `specs/README.md`) names `configs_secret_arn` or the deploy key and points to step 11 (SC-005).
-- [ ] T037 Commit the units' last changes on their branches; record the submodules here; run `just constitution-check`
+- [X] T037 Commit the units' last changes on their branches; record the submodules here; run `just constitution-check`
+  - Done 2026-11-29: every unit's work committed on its `feature/site-configs-at-first-boot`, clean: `csis-cloud-sandbox` `6a1e313`, `cloudflow` `884b514`, `csis-model-liveocean` `7548e10`, `-nosofs` `9d7aa07`, `-secofs` `7c5170a`, `-ucla-roms` `129e902`, `-ufscoastal` `11a6cdf`, `csis-sandbox-provisioning` `d6d8e32`; `csis-sandbox-terraform` (`50a0062`) and `csis-sandbox-configs` (`8f132df`) merged already; all recorded here as the submodules; `just constitution-check`: the shared part (2.1.0), `CLAUDE.md` and `LICENSE` agree in every unit.
 - [ ] T038 Run the root `just test`
 - [ ] T039 Run the root `just full-test`
-- [ ] T040 In `specs/008-site-configs-at-first-boot/spec.md`, an **Outcome** section: the date, the clone and the links seen on the node, the key search's result, the guides changed; no identifiers
-- [ ] T041 Re-read [quickstart.md](quickstart.md) against what was run; correct it if a step differed
+- [X] T040 In `specs/008-site-configs-at-first-boot/spec.md`, an **Outcome** section: the date, the clone and the links seen on the node, the key search's result, the guides changed; no identifiers
+  - Done 2026-11-29: `spec.md`'s **Outcome** (the settings, the proof's evidence for SC-001 to SC-005, what stays, the one non-finding) and its **Status** line; no account number, address or key text in it.
+- [X] T041 Re-read [quickstart.md](quickstart.md) against what was run; correct it if a step differed
+  - Done 2026-11-29: step 5 now says how the key's text is searched for without leaving the local machine (by fingerprint, and by the hashes of its lines, the fixed header left out), as T022 did; the other steps ran as written.
 - [ ] T042 Run `/speckit-converge` on `specs/008-site-configs-at-first-boot/`; record that it appended nothing, or carry out what it appended (done condition 2)
 - [ ] T043 Walk `specs/008-site-configs-at-first-boot/quickstart.md`, each step with its evidence from the tasks above (done condition 3)
 - [ ] T044 On the operator's word only: finish every unit's branch (`csis-sandbox-terraform` if not done at T016, `csis-sandbox-configs`, `csis-sandbox-provisioning`, and the units of T024 to T030) into its `develop` and push, record their commits, then squash Cloud-Sandbox's branch into `develop` and push, with `just submodules-pushed` first (done condition 4)
-- [ ] T045 Record the release: `csis-sandbox-configs` `0.0.2` (T017), cut on the operator's word; no other release applies unless the operator asks (done condition 5)
-- [ ] T046 Record that the secret and the deploy key are kept, with what they are for, in the outcome and in `exportit/REMINDERS.md` if anything about them is left to do
+- [X] T045 Record the release: `csis-sandbox-configs` `0.0.2` (T017), cut on the operator's word; no other release applies unless the operator asks (done condition 5)
+  - Done 2026-11-29: the release is `csis-sandbox-configs` `0.0.2` (`8f132df`), tagged and pushed on the operator's word at T017; no other release applies: `csis-sandbox-terraform` has made none since 0.0.1, and the other units' changes are notes in their guides.
+- [X] T046 Record that the secret and the deploy key are kept, with what they are for, in the outcome and in `exportit/REMINDERS.md` if anything about them is left to do
+  - Done 2026-11-29: the secret `csis-sandbox-configs-deploy-key` and the read-only deploy key are kept, with what they are for, in the Outcome; nothing about them is left to do, so no reminder. Replacing the key is `csis-sandbox-terraform`'s `DEPLOYMENT.md`, step 11.
 - [ ] T047 Mark the spec **complete**, with the date, only when T001 to T046 are checked (done conditions 1 and 6)
 
 ---
