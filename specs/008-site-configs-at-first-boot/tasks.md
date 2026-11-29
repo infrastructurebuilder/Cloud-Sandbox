@@ -84,9 +84,12 @@ research R5, each committed in its own repository.
   - Done 2026-11-29: the README's first-boot section: the clone, its read-only deploy key in its own secret, the two places of the links, and that without the key they are not on the node.
 - [X] T014 [P] [US1] In `exportit/sandbox-terraform/proof/proof.tfvars.example`, the three settings, commented out, saying what they need
   - Done 2026-11-29: `proof/proof.tfvars.example`: the three, commented out, with what each needs.
-- [ ] T015 [US1] Commit `csis-sandbox-terraform`'s work on its branch; record it here; run the root `just test` and `just full-test`
-- [ ] T016 [US1] On the operator's word only: finish `csis-sandbox-terraform`'s branch into its `develop` and push; record its commit (the AWS steps use it)
-- [ ] T017 [US1] On the operator's word only: tag `csis-sandbox-configs`' `develop` as `0.0.2` and push (research R7); record the commit
+- [X] T015 [US1] Commit `csis-sandbox-terraform`'s work on its branch; record it here; run the root `just test` and `just full-test`
+  - Done 2026-11-29: the units' work committed on their branches and recorded here (`e1ab203`); the root `just test` and `just full-test` passed, 16 targets, the lineage check and the sync rehearsal (9 of 9) among them.
+- [X] T016 [US1] On the operator's word only: finish `csis-sandbox-terraform`'s branch into its `develop` and push; record its commit (the AWS steps use it)
+  - Done 2026-11-29, on the operator's word ("merge both and tag 0.0.2 when the full test passes"): `csis-sandbox-terraform`'s branch squashed into `develop` and pushed, the branch kept: `50a0062`.
+- [X] T017 [US1] On the operator's word only: tag `csis-sandbox-configs`' `develop` as `0.0.2` and push (research R7); record the commit
+  - Done 2026-11-29, on the same word: `csis-sandbox-configs`' branch (its README, T031) squashed into `develop` and pushed, the branch kept (`8f132df`), and `develop` tagged `0.0.2` and pushed: the descriptions after spec 005's split, with the README saying the repository is private and read with the deploy key.
 - [X] T018 [US1] The operator makes the deploy key on the local machine and adds its public half to `csis-sandbox-configs` as read-only (GitHub's settings); record that it was done and its fingerprint, never the key
   - Done 2026-11-29, by the operator: the key made on the local machine (ed25519) and its public half added to `infrastructurebuilder/csis-sandbox-configs` as a read-only deploy key (`gh repo deploy-key add`, no `--allow-write`), titled "csis sandbox first boot, read-only (spec 008)"; fingerprint `SHA256:kh28OHa72y9KiJBuUq5bKRkV+Te5BJWe5jOPhOoCQiw`. The private half stays with the operator until T019.
 - [X] T019 [US1] **(AWS, asked)** The secret: its private half put in a new Secrets Manager secret by the operator, or by the agent from the file on the operator's word (`--secret-string file://…`, never on a command line); record its name, not its ARN in a repository
