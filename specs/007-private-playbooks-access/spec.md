@@ -5,9 +5,13 @@ taken up
 
 **Created**: 2026-11-21, on the operator's instruction of that day
 
-**Status**: Draft. **Needs spec 006 first,** whose first boot this extends.
-Nothing waits for it: the playbooks' repository is public, so the first boot
-needs no credential today.
+**Status**: **Merged**, 2026-11-28, not complete. Implemented without AWS in
+`csis-sandbox-terraform` (`c25f2c0`) and documented in
+`csis-sandbox-provisioning` (`71fb499`); converged; the root `just full-test`
+passed. It stays **merged** until its quickstart's step 2 runs on AWS, which
+alone proves SC-002 and SC-004: a site with a private copy of the playbooks,
+a credential in a secret and a head node, on the operator's word
+(`exportit/REMINDERS.md`).
 
 **Input**: the operator, 2026-11-21, answering spec 006's question on how a
 node reaches the playbooks: "Make csis-sandbox-provisioning public, so this

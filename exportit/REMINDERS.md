@@ -72,6 +72,15 @@ aside and why, and where the details are.
   stage 12 tasks and `tasks/user_scope.yml` can be deleted, with their
   tests (`tests/test_user_scope.py`, the step's parity test, and the
   container test's seeding in `converge.sh` and check in `verify.yml`).
+- **Spec 007's proof on AWS** (2026-11-28, [spec 007](../specs/007-private-playbooks-access/spec.md);
+  `csis-sandbox-terraform`). The first boot's deploy-key and token modes are
+  proved without AWS (mocked plans, the rendered template); SC-002 (a first
+  boot against a private copy, and no credential left on the node) and SC-004
+  (an unreadable secret or a refused credential stopping it) are proved only
+  by its quickstart's step 2, which needs a private copy of the playbooks, a
+  credential in a secret, and a head node, each on the operator's word. Until
+  it runs, spec 007 stays **merged**, not complete. Whether the RHEL 10 image
+  carries the AWS CLI is to be seen then too (the template installs it if not).
 - **The account's patch scan can take a first boot's downloads**
   (2026-11-27, a finding of [spec 004](../specs/004-spack-stack-ufs-coastal/spec.md#outcome);
   `csis-sandbox-provisioning`, and `csis-sandbox-terraform`'s first-boot

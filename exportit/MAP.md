@@ -864,6 +864,23 @@ plans the module with mocked providers and reads the user data;
 `tests/test_plan.py` shows a plan without `provisioning_repo` failing on it.
 `just render-first-boot` prints what a node would be given.
 
+**A private copy of the playbooks** (spec 007): `provisioning_access`
+chooses how the first boot reaches `provisioning_repo`: `none` (the default,
+an anonymous HTTPS clone, which renders spec 006's first boot byte for byte,
+held by `tests/golden/first-boot.none.sh`), `deploy_key` (over SSH, GitHub's
+host keys pinned in the template) or `token` (over HTTPS, a credential helper
+given through the environment). With either of the last two, **the
+operator makes the credential**, a read-only deploy key or a fine-grained
+token, and keeps it only in a Secrets Manager secret of its own, named by
+`provisioning_secret_arn`; the head node's role may read that one secret
+(`aws_iam_role_policy.provisioning_secret`), the first boot reads it into
+`/run` with tracing off, uses it for the clone and `ansible-pull`, and removes
+it before the image; without it, the first boot stops before applying
+anything ([DEPLOYMENT.md](sandbox-terraform/DEPLOYMENT.md), step 10).
+cloudflow's repository is always cloned anonymously. Proved without AWS
+(`tests/access.tftest.hcl`, `tests/test_template.py`); the proof on AWS
+waits for a site that keeps a private copy.
+
 ### What it provides: the interface
 
 The values a cluster description for cloudflow needs, and where each
