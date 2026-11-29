@@ -157,3 +157,7 @@ needs 0.0.3 installed, which US2's floor brings.
 
 - [X] T024 In `exportit/sandbox-provisioning/README.md`, the `just init` line names the collection's range as `>=0.0.3,<0.1.0`, not `>=0.0.1,<0.1.0`, per FR-001 (contradicts)
   - Done 2026-11-26: `csis-sandbox-provisioning` `a0c5852`: the `just init` line names `>=0.0.3,<0.1.0`. `just test` passed.
+
+## Phase 6: Convergence
+
+- [ ] T025 In `specs/009-collection-from-mirrors/spec.md`'s **Outcome**, replace the row "A real node (SC-004) | spec 004's head node, its T017, to be linked here when its record exists" with the result spec 004's T017 recorded (its replacement node's first boot 24 minutes, `failed=0`; the environment's 19 packages from the RHEL 10 cache, none built; the three `from_mirrors` steps `ok` with no `[y/N]` in the log; on `csis-sandbox-provisioning` 0.0.6), linked to [spec 004's tasks](../004-spack-stack-ufs-coastal/tasks.md); and say in the status line that the real-node proof is done per FR-007 and T023 (partial)
