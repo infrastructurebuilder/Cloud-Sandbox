@@ -60,6 +60,17 @@ spec 007's access or this clone needs it, unless `aws --version` answers.
 GitHub's published host keys are pinned in a known-hosts file in the same
 directory; `StrictHostKeyChecking=yes`.
 
+**Beside spec 007's block, as built** (added by the analysis of 2026-11-28):
+spec 007's block, also right after spec 006's link, turns tracing off and
+keeps it off until after `ansible-pull`, while the playbooks' credential is in
+use, and sets `trap 'rm -rf "$ACCESS"' EXIT`. So this block comes **before**
+007's: its own `set -x` is then done before 007's `set +x`. It keeps its
+directory in a variable of its own (`CONFIGS_ACCESS`, not 007's `ACCESS`),
+and clears its `trap` (`trap - EXIT`) once its key is removed, so that each
+block's trap removes only its own directory and neither replaces the other's
+while it is needed. The host keys are the same six spec 007's block pins; a
+test holds the two lists equal.
+
 **Rationale**: FR-003, FR-004 and SC-003: the key is in memory-backed storage
 for the few seconds of one clone, readable by the one user who clones, never
 traced, and gone before an image could be made. The clone as `$RUNUSER`
