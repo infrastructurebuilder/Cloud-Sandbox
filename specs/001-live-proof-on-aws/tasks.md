@@ -213,3 +213,7 @@ proof's working copy is outside every repository, on your local machine.
   - Done 2026-11-23: the section is now "What has been proved on AWS, and what has not": what the run proved, and the two things still not proved; `DEPLOYMENT.md`'s "What has not been proved", which said the same, now points at it.
 - [X] T049 In `exportit/sandbox-provisioning/DEPLOYMENT.md`, beside "it takes several hours, depending on the head node's instance type", give the run's measure: 34 minutes for the first boot on a `c6i.8xlarge` per FR-009 (partial)
   - Done 2026-11-23: `DEPLOYMENT.md` adds the run's 34 minutes on a `c6i.8xlarge`.
+
+## Phase 8: Convergence
+
+- [ ] T050 In `exportit/sandbox-provisioning/docs/LIVE-PROOF.md`'s box A3 and `exportit/sandbox-terraform/proof/proof.tfvars.example`, ask for `csis-sandbox-provisioning`'s newest tag as `provisioning_version`, as cloudflow's line asks for cloudflow's, not "the tag merged for spec 001": specs 002, 004 and 008 reused the procedure with later tags, and 0.0.3 predates the build cache the defaults install from, per FR-003 and FR-010 (partial)
