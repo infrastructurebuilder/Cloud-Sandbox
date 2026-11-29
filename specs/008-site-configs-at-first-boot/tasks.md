@@ -156,8 +156,10 @@ only when the deployment set `configs_repo` and its deploy key
   - Done 2026-11-29: `spec.md`'s **Outcome** (the settings, the proof's evidence for SC-001 to SC-005, what stays, the one non-finding) and its **Status** line; no account number, address or key text in it.
 - [X] T041 Re-read [quickstart.md](quickstart.md) against what was run; correct it if a step differed
   - Done 2026-11-29: step 5 now says how the key's text is searched for without leaving the local machine (by fingerprint, and by the hashes of its lines, the fixed header left out), as T022 did; the other steps ran as written.
-- [ ] T042 Run `/speckit-converge` on `specs/008-site-configs-at-first-boot/`; record that it appended nothing, or carry out what it appended (done condition 2)
-- [ ] T043 Walk `specs/008-site-configs-at-first-boot/quickstart.md`, each step with its evidence from the tasks above (done condition 3)
+- [X] T042 Run `/speckit-converge` on `specs/008-site-configs-at-first-boot/`; record that it appended nothing, or carry out what it appended (done condition 2)
+  - Done 2026-11-29: the first run found FR-001 to FR-008 and SC-001 to SC-005 met in the code and on the node, the kept-volume case and spec 007's order held by tests, and one gap: the data model naming the key's directory `/run/tmp.*`, appended as Phase 6, T048, and done. The second run, after T048, appended nothing: **converged**.
+- [X] T043 Walk `specs/008-site-configs-at-first-boot/quickstart.md`, each step with its evidence from the tasks above (done condition 3)
+  - Done 2026-11-29: step 1, the unit's and the root's `just test` and `just full-test` (T011, T038, T039); step 2, the search for the old paths (every guide carries the note, T032) and for `configs_secret_arn` and "deploy key" in FR-008's places (T036); step 3: the tag (T017), the key and its secret (T018, T019), the head node (T020), the clone and the paths on it (T021), the search for the key (T022, by the method step 5 now gives), the removal (T023).
 - [ ] T044 On the operator's word only: finish every unit's branch (`csis-sandbox-terraform` if not done at T016, `csis-sandbox-configs`, `csis-sandbox-provisioning`, and the units of T024 to T030) into its `develop` and push, record their commits, then squash Cloud-Sandbox's branch into `develop` and push, with `just submodules-pushed` first (done condition 4)
 - [X] T045 Record the release: `csis-sandbox-configs` `0.0.2` (T017), cut on the operator's word; no other release applies unless the operator asks (done condition 5)
   - Done 2026-11-29: the release is `csis-sandbox-configs` `0.0.2` (`8f132df`), tagged and pushed on the operator's word at T017; no other release applies: `csis-sandbox-terraform` has made none since 0.0.1, and the other units' changes are notes in their guides.
@@ -193,3 +195,8 @@ only when the deployment set `configs_repo` and its deploy key
 
 - The deploy key's private half is never in a repository, a variable, a command line or a log; the operator makes it.
 - Nothing in `ATTIC/` is read for any task.
+
+## Phase 6: Convergence
+
+- [X] T048 In `specs/008-site-configs-at-first-boot/data-model.md`'s "On the head node", name the key's directory as the template makes it, `/run/configs-access.*`, not `/run/tmp.*`, per plan: data model (partial)
+  - Done 2026-11-29: `data-model.md` names `/run/configs-access.*`.

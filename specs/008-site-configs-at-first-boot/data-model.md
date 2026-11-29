@@ -27,7 +27,7 @@
 
 | Path | What | Owner |
 | --- | --- | --- |
-| `/run/tmp.*` (during the clone only) | the key (0600) and the known-hosts file, in a 0700 directory | `$RUNUSER` |
+| `/run/configs-access.*` (during the clone only) | the key (0600) and the known-hosts file, in a 0700 directory | `$RUNUSER` |
 | `/save/$RUNUSER/sandbox-configs` | the clone, at `configs_version` | `$RUNUSER` |
 | `/save/$RUNUSER/cloudflow/src/job.configs`, `…/cluster.configs` | links to the clone's two directories (the guides' relative paths) | `$RUNUSER` |
 | `/save/$RUNUSER/Cloud-Sandbox/job.configs`, `…/cluster.configs` | the same links (the old absolute paths) | `$RUNUSER` |
