@@ -758,11 +758,47 @@ fresh head node with the defaults alone did the same, its first boot
 taking 24 minutes against 34 when it compiled. **Since 0.0.4 the
 defaults use the cache:** `spack_cache_only: 0`, `spack_site_mirror:
 true`, `spack_mirror` the RHEL 10 cache. The three steps that trust the
-keys the mirrors publish run `spack buildcache keys --install --trust
---yes-to-all` through the collection's `command` step: its 0.0.2
-`from_mirrors` did not answer Spack's "Trust key? [y/N]". The
-collection's 0.0.3 does; [spec 009](../specs/009-collection-from-mirrors/spec.md)
-goes back to it.
+keys the mirrors publish are the collection's `from_mirrors` steps, on
+0.0.3 or later (`requirements.yml`'s floor since
+[spec 009](../specs/009-collection-from-mirrors/spec.md)), which answers
+Spack's "Trust key? [y/N]". Its 0.0.2 did not, and from spec 002 until spec
+009 the steps ran `spack buildcache keys --install --trust --yes-to-all`
+through the collection's `command` step instead. The container test proves
+them against a mirror that publishes a key, made by a signed push with a
+throwaway key.
+
+### spack-stack for UFS Coastal (spec 004)
+
+`ufs-stack.yml`, beside `site.yml` and never imported by it, builds
+spack-stack on a head node by hand
+([docs/SPACK-STACK.md](sandbox-provisioning/docs/SPACK-STACK.md)): the fork
+`asascience-open/spack-stack` at commit `406b090aa4` (never a branch,
+checked before cloning), its `aws-rhel10` site and `ioos-ufscoastal`
+template, with the sandbox's oneAPI and RHEL 10's GCC 14, in
+`/save/environments/spack-stack-<commit>/`, beside the sandbox's Spack.
+Through the collection's `setup` role it installs the system packages the
+build needs, creates the environment, writes the externals, compilers and
+settings into the environment's own scopes (never `/etc/spack`), and declares
+the sandbox's oneAPI without modules in place of the fork's site's; `spack_env`
+concretizes and installs it; `command` steps make the Tcl module files and
+spack-stack's meta-modules together. It replaces three functions of
+`legacy/funcs-setup-instance.sh` that `setup-instance.sh` never called
+(`install_spack-stack_prereqs`, `setup_spack-stack`,
+`build_spack-stack-environment`), which `sandbox-ops`' `add-ufs-setup.sh`
+called; every line is replaced or listed in `tests/not_carried.yml`. The
+container test concretizes it (`ufs_stack_install: false`), twice and
+previewed, with `/etc/spack` checked.
+
+Proved on AWS by spec 004 (2026-11-27 and 28), on a head node of its own.
+It took five releases, 0.0.6 to 0.0.10: the node found the Intel module
+files' `®`, which Spack cannot read (0.0.7); RHEL 10's Perl without
+`FindBin`, a third function spec 004 had missed, and zlib's static library
+(0.0.8); `spack_env`'s refresh deleting the meta-modules every run (0.0.9;
+the collection's spec 014); and the MPI module without `I_MPI_ROOT` (0.0.10).
+From 0.0.10 a second apply changes nothing, `module avail` shows the
+meta-modules, `/etc/spack` and the sandbox's concretization are as they were,
+and UFS Coastal configures and builds against the stack. The build took about
+two hours on a `c6i.8xlarge`; there is no cache for spack-stack yet.
 
 ### What a real relocation would change
 
@@ -827,6 +863,23 @@ renders both templates through `tofu console`; `tests/firstboot.tftest.hcl`
 plans the module with mocked providers and reads the user data;
 `tests/test_plan.py` shows a plan without `provisioning_repo` failing on it.
 `just render-first-boot` prints what a node would be given.
+
+**A private copy of the playbooks** (spec 007): `provisioning_access`
+chooses how the first boot reaches `provisioning_repo`: `none` (the default,
+an anonymous HTTPS clone, which renders spec 006's first boot byte for byte,
+held by `tests/golden/first-boot.none.sh`), `deploy_key` (over SSH, GitHub's
+host keys pinned in the template) or `token` (over HTTPS, a credential helper
+given through the environment). With either of the last two, **the
+operator makes the credential**, a read-only deploy key or a fine-grained
+token, and keeps it only in a Secrets Manager secret of its own, named by
+`provisioning_secret_arn`; the head node's role may read that one secret
+(`aws_iam_role_policy.provisioning_secret`), the first boot reads it into
+`/run` with tracing off, uses it for the clone and `ansible-pull`, and removes
+it before the image; without it, the first boot stops before applying
+anything ([DEPLOYMENT.md](sandbox-terraform/DEPLOYMENT.md), step 10).
+cloudflow's repository is always cloned anonymously. Proved without AWS
+(`tests/access.tftest.hcl`, `tests/test_template.py`); the proof on AWS
+waits for a site that keeps a private copy.
 
 ### What it provides: the interface
 
@@ -980,7 +1033,7 @@ The detail, with the scripts that do each step, is in each `UNIT.md`.
 | nosofs | GitHub `asascience-open/NOSOFS-Code-Package` (`v3.6.6.dev`); fixed fields from `ioos-sandbox-use2` or NCO `nwprod` | its own module file: as eccofs, plus parallel-netcdf and ParallelIO | `/save/$USER/nosofs.v3.6.6` |
 | secofs | GitHub `jduckerOWP/schism` (`v5.13.0_NOS_Sandbox`); inputs from `ioos-sandbox-use2`, and from VIMS with a password | its own module file: Intel 2024.2.1, MKL, Intel MPI 2021.13 under `intel/...` names that Spack does not make, netcdf-fortran 4.6.2 | `/save/$USER/schism` |
 | ucla-roms | GitHub `CESR-lab/ucla-roms`, default branch | Spack modules loaded in the scripts: oneAPI 2023.1, Intel MPI 2021.9.0, compression libraries, NetCDF | `/save/$USER/ucla-roms` |
-| ufscoastal | GitHub `asascience-open/ufs-weather-model`, default branch, recursive; inputs from `s3://ioos-transfers/` | spack-stack 2.0 in `/save/environments/spack-stack.v2.0`; `gcc-toolset-13` | `/save/$USER/ufs-weather-model` |
+| ufscoastal | GitHub `asascience-open/ufs-weather-model`, default branch, recursive; inputs from `s3://ioos-transfers/` | spack-stack from `sandbox-provisioning`'s `ufs-stack.yml` (since 0.0.6, spec 004; 0.0.10 builds it, settles, and UFS Coastal builds against it); its `setup.sh` loads `modulefiles/tcl/ufs_ioossb.intel.tcl` (`e6db006`): the fork at `406b090aa4`, in `/save/environments/spack-stack-<commit>`; no GCC toolset | `/save/$USER/ufs-weather-model` |
 
 Three recipes follow a branch head (`ucla-roms`, `ufscoastal`,
 `liveocean`'s five repositories), so two builds a month apart need not
@@ -1367,7 +1420,11 @@ above its task:
 - **`add-ufs-setup.sh` calls `install_gcc_toolset_yum` (L27)**, which
   `funcs-setup-instance.sh` no longer defines, so the UFS add-on fails as
   written. `models/ufscoastal/README` still points to
-  `ufs-setup-instance.sh`, which is superseded.
+  `ufs-setup-instance.sh`, which is superseded. Since spec 004 (2026-11-27)
+  both are replaced: `sandbox-provisioning`'s `ufs-stack.yml` (0.0.10 on a head node) builds
+  spack-stack, `add-ufs-setup.sh` and `ufs-envars.sh` are marked replaced by
+  it (they stay, in use), and `model-ufscoastal`'s README, `setup.sh` and
+  module files point at the new stack.
 - **The mirror tools carry RHEL 8 versions:** `spack-update-mirror.sh`
   lists gcc 11.2.1 and oneAPI 2023.1.0; `ufs-envars.sh` names Spack
   v0.22.5 and `linux-rhel8`. Since spec 002, `spack-update-mirror.sh` is
