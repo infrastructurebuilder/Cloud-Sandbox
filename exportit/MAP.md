@@ -759,9 +759,11 @@ taking 24 minutes against 34 when it compiled. **Since 0.0.4 the
 defaults use the cache:** `spack_cache_only: 0`, `spack_site_mirror:
 true`, `spack_mirror` the RHEL 10 cache. The three steps that trust the
 keys the mirrors publish are the collection's `from_mirrors` steps, on
-0.0.3 or later (`requirements.yml`'s floor since
-[spec 009](../specs/009-collection-from-mirrors/spec.md)), which answers
-Spack's "Trust key? [y/N]". Its 0.0.2 did not, and from spec 002 until spec
+0.0.3 or later ([spec 009](../specs/009-collection-from-mirrors/spec.md)),
+which answers Spack's "Trust key? [y/N]". Since 2026-11-29
+`requirements.yml`'s floor is 0.0.5, the first whose `spack_env` finds a
+module root written with `$env` and previews an install tree in `$env`
+(the collection's spec 014). Its 0.0.2 did not, and from spec 002 until spec
 009 the steps ran `spack buildcache keys --install --trust --yes-to-all`
 through the collection's `command` step instead. The container test proves
 them against a mirror that publishes a key, made by a signed push with a
