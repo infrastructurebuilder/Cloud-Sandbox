@@ -763,7 +763,7 @@ keys the mirrors publish are the collection's `from_mirrors` steps, on
 which answers Spack's "Trust key? [y/N]". Since 2026-11-29
 `requirements.yml`'s floor is 0.0.5, the first whose `spack_env` finds a
 module root written with `$env` and previews an install tree in `$env`
-(the collection's spec 014). Its 0.0.2 did not, and from spec 002 until spec
+(the collection's spec 014), released in `csis-sandbox-provisioning` 0.0.11. Its 0.0.2 did not, and from spec 002 until spec
 009 the steps ran `spack buildcache keys --install --trust --yes-to-all`
 through the collection's `command` step instead. The container test proves
 them against a mirror that publishes a key, made by a signed push with a
