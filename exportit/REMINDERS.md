@@ -31,6 +31,28 @@ aside and why, and where the details are.
   subscription-manager dnf plugin" ran, and by the second apply the file
   said `enabled=1` again, so that apply changed it. Small, and in the
   script's order; to become a spec if a second apply must change nothing.
+- **The first boot's own `dnf install` is not retried** (2026-11-29,
+  `csis-sandbox-provisioning`'s spec 001, its research R1;
+  `csis-sandbox-terraform`). The first-boot script
+  (`init_template.ansible.tpl`) installs `git` and `ansible-core` with dnf
+  before the playbooks run, in the first minute after the node's SSM agent
+  registers, the same minute the account's patch scan ran its `dnf clean
+  all` on 2026-11-27. The playbooks' package tasks now retry when that
+  happens; this step does not, and a boot whose install meets the scan stops
+  before the playbooks. To become a spec in `csis-sandbox-terraform`: retry
+  that install a bounded number of times, as the playbooks do.
+- **A package removed during rpm's own transaction is not retried**
+  (2026-11-29, a finding of `csis-sandbox-provisioning`'s spec 001;
+  `csis-sandbox-provisioning`). The retry matches the failure the node saw:
+  dnf's `FileNotFoundError` for a downloaded package missing from
+  `/var/cache/dnf/`, raised when dnf reads it again after the download (its
+  signature check). A package deleted later still, after dnf has read the
+  headers and while rpm installs, fails in rpm's callback instead
+  (`TypeError: 'NoneType' object cannot be interpreted as an integer`,
+  `python callback ??? failed`), which names no file, so it is not
+  retried. Found while writing the spec's container case. To become a spec if
+  it is ever seen on a node: tell that failure from others well enough to
+  retry it.
 - **Narrow the head node's managed policies** (2026-11-24, spec 002's
   research R2; `csis-sandbox-terraform`). The main module's default
   `managed_policies` attach `AmazonEC2FullAccess`, `AmazonS3FullAccess`,
