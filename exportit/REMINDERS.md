@@ -131,3 +131,17 @@ aside and why, and where the details are.
   `I_MPI_F90=ifort`; ifort is deprecated, and the stack's own packages are
   built with oneAPI's ifx. It built (`ufs_model`), but a move to ifx, and
   whether the model runs, is not proved.
+- **cloudflow's patches can go once nothing rebuilds its copy**
+  (2026-12-04; this repository's `exportit/`). The nine corrections in
+  [cloudflow.patches/](cloudflow.patches/) (MAP.md's "Corrections made in the
+  copy") are already commits in cloudflow's own repository, and since stage
+  22 made cloudflow `owned`, the acceptance tests no longer read them:
+  `export-baselines` skips owned units, `export-lineage` compares with the
+  original *without* patches, and `export-sync` lets the merge decide an
+  owned unit's files. Two commands still apply them: `just export cloudflow`
+  (recopy the unit from the original) and `just export-check source=<clone>`
+  (which, unlike the others, does not skip owned units). Without the patches,
+  both would report the patched files, `cluster/AWSCluster.py` among them, as
+  differing from the original. To delete them: make those two skip owned
+  units, or stop using them on cloudflow; then remove the directory and point
+  MAP.md's table at cloudflow's commits instead of the patch files.
